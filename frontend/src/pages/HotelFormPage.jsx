@@ -1,0 +1,93 @@
+import {useState,useEffect} from 'react'
+import {useDispatch,useSelector} from 'react-redux'
+import {useNavigate,useParams} from 'react-router-dom'
+import {createNewHotel,updateHotelById,fetchHotelById} from '../features/hotels/hotelsSlice'
+import {Helmet} from 'react-helmet-async'
+
+const HotelFormPage = ()=>{
+ const [preview,setPreview]= useState('')
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const {id} = useParams()
+  const hotel = useSelector(state=>state.hotels.currentHotel)
+  const [formData,setFormData] = useState({
+    title:'',
+    description:'',
+    latitude:'',
+    longitude:'',
+    price:'',
+   
+  })
+  useEffect(()=>{
+    if(id){
+        dispatch(fetchHotelById(id))
+    }
+  },[id,dispatch])
+  useEffect(()=>{
+    if(hotel){
+        setFormData({
+            title:hotel.title,
+            description:hotel.description,
+            latitude:hotel.latitude,
+            longitude:hotel.longitude,
+            price:hotel.price,
+        })
+        setPreview(hotel.image_url)
+    }
+  },[hotel])
+  function handleSubmit(e){
+    e.preventDefault()
+    if(formData.title==="" || formData.description==="" || formData.latitude==="" || formData.longitude==="" || formData.price===""){
+     alert("Please fill in all fields");
+     return;
+    }
+     const data = new FormData();
+
+    data.append("title", formData.title);
+    data.append("description", formData.description);
+    data.append("latitude", formData.latitude);
+    data.append("longitude", formData.longitude);
+    data.append("price", formData.price);
+      if (formData.image) {
+        data.append("image", formData.image);
+    }
+
+      if (id) {
+        dispatch(updateHotelById({ id, formData: data })).then(() => {
+            navigate("/");
+        });
+    } else {
+        dispatch(createNewHotel(data)).then(() => {
+            navigate("/");
+        });
+    }
+}
+  return (
+    <div>
+      <Helmet>
+        <title>{id ? 'Edit Hotel' : 'Add Hotel'}</title>
+      </Helmet>
+      {id ? <h1>Edit Hotel</h1> : <h1>Add Hotel</h1>}
+        
+        <form onSubmit={handleSubmit}>
+<input
+  type="file"
+  onChange={(e) => {
+    const file = e.target.files[0];
+    setFormData({ ...formData, image: file });
+    setPreview(URL.createObjectURL(file));
+  }}
+/>            <input type="text" placeholder='Title' value={formData.title} onChange={(e)=>setFormData({...formData,title:e.target.value})} />
+            <input type="text" placeholder='Description' value={formData.description} onChange={(e)=>setFormData({...formData,description:e.target.value})} />
+            <input type="number" placeholder='Latitude' value={formData.latitude} onChange={(e)=>setFormData({...formData,latitude:e.target.value})} />
+            <input type="number" placeholder='Longitude' value={formData.longitude} onChange={(e)=>setFormData({...formData,longitude:e.target.value})} />
+            <input type="number" placeholder='Price' value={formData.price} onChange={(e)=>setFormData({...formData,price:e.target.value})} />
+            {(preview || hotel?.image_url) && (
+  <img src={preview || hotel?.image_url} alt={hotel?.title || 'Hotel'} />
+)}
+            <button type='submit'>Submit</button>
+        </form>
+    </div>
+  )
+} 
+export default HotelFormPage

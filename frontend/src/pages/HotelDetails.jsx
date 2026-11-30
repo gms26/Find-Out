@@ -1,0 +1,31 @@
+import {useEffect} from "react";
+import {useDispatch,useSelector} from "react-redux";
+import {useParams} from "react-router-dom";
+import {fetchHotelById} from "../features/hotels/hotelsSlice";
+
+function HotelDetails(){
+    const dispatch=useDispatch();
+    const {id}=useParams();
+    const{currentHotel,status,error}=useSelector((state)=>state.hotels);
+
+    useEffect(()=>{
+        dispatch(fetchHotelById(id));
+    },[dispatch,id]);
+
+    return(
+    
+    
+        status==="loading" ? <p>Loading...</p> :
+        status==="failed" ? <p>Error: {error}</p> :
+        currentHotel ? <div> <img src={currentHotel.image_url} alt={currentHotel.title}/> <h2>{currentHotel.title}</h2> <p>{currentHotel.price}</p> <p>{currentHotel.description}</p> <p>{currentHotel.latitude} and {currentHotel.longitude}</p> <iframe
+    src={`https://www.google.com/maps?q=${currentHotel.latitude},${currentHotel.longitude}&output=embed`}
+    width="600"
+    height="450"
+    frameBorder="0"
+    style={{ border: 0 }}
+    allowFullScreen
+></iframe> </div> : <p>Hotel not found</p>
+    )
+}
+
+export default HotelDetails;  

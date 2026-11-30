@@ -1,0 +1,57 @@
+import {useState,useEffect} from 'react'
+import {useDispatch,useSelector} from 'react-redux'
+import {fetchHotelsList,deleteHotelById} from '../features/hotels/hotelsSlice'
+import HotelCard from '../components/HotelCard'
+import { Helmet } from "react-helmet-async";
+
+function HotelList(){
+    const dispatch =useDispatch();
+    const {items,total,status,error}=useSelector((state)=>state.hotels);
+
+    const [search,setSearch]=useState("");
+    const[minPrice,setMinPrice]=useState("");
+    const[maxPrice,setMaxPrice]=useState("");
+    const[page,setPage]=useState(1);
+    const limit=10;
+    
+    useEffect(()=>{
+        dispatch(fetchHotelsList({search,minPrice,maxPrice,limit,offset: (page-1)*limit,}));
+    },[dispatch,search,minPrice,maxPrice,page]);       
+    
+    const totalPages = Math.ceil(total / limit);
+
+const handleDelete = async (id) => {
+  if (window.confirm("Delete this hotel?")) {
+    await dispatch(deleteHotelById(id));
+    alert("Hotel deleted successfully.");
+  }
+};
+    return (
+        <div>
+            <Helmet>
+                <title>Hotel List</title>
+                
+            </Helmet>
+            <h1>Hotel List</h1>
+            <input type="text" value={search}  placeholder="Search..." onChange={(e)=>{setSearch(e.target.value); setPage(1);}}  /> 
+            <input type="number" value={minPrice} placeholder="Min Price" onChange={(e)=>{setMinPrice(e.target.value); setPage(1);}} />
+            <input type="number" value={maxPrice} placeholder="Max Price" onChange={(e)=>{setMaxPrice(e.target.value); setPage(1);}} />
+           {status==="loading"? (<p>Loading...</p>):status==="failed"?(<p>Error : {error}</p>):(null)}
+            <div>
+                {items.map((hotel)=>(
+                    <HotelCard key={hotel.id} hotel={hotel} onDelete={handleDelete}/>
+                ))}
+            </div>
+            <div>
+                {Array.from({ length: totalPages }, (_, i) => (
+                    <button key={i + 1} onClick={() => setPage(i + 1)} disabled={page === i + 1}>
+                        {i + 1}
+                    </button>
+                ))}
+            </div>
+        
+        </div>
+    );
+}
+
+export default HotelList;

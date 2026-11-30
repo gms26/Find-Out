@@ -1,32 +1,16 @@
-# Find-Out — Frontend (to be built)
+# React + Vite
 
-This folder is for the React frontend. It is empty on purpose — gms builds it in VS Code.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Create it (Vite + React + Redux)
+Currently, two official plugins are available:
 
-```bash
-# from the repo root, in VS Code's terminal
-cd frontend
-npm create vite@latest . -- --template react
-npm install
-npm install @reduxjs/toolkit react-redux react-router-dom react-helmet-async
-npm run dev   # http://localhost:5173
-```
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## API it must call
+## React Compiler
 
-Backend runs on `http://localhost:5000` (see `../backend/README.md` for the full contract).
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- List: `GET /api/hotels?search=&minPrice=&maxPrice=&limit=10&offset=0`
-  → `{ data: [...], total, limit, offset }`
-- One hotel: `GET /api/hotels/:id` → `{ data: hotel }`
-- Create: `POST /api/hotels` — `multipart/form-data`, image field `image`
-- Update: `PUT /api/hotels/:id` — same, image optional
-- Delete: `DELETE /api/hotels/:id` → `{ message: "Hotel deleted successfully.", data }`
+## Expanding the Oxlint configuration
 
-Hotel fields: `title`, `description`, `latitude`, `longitude`, `price` (INR),
-`image_path` (`/uploads/...`), `image_url` (full URL, use directly in `<img src>`).
-
-Form validation (mirror the backend): title 2–200 chars, description required,
-price > 0, latitude -90..90, longitude -180..180, image JPG/PNG/WebP max 5 MB,
-required on create, optional on edit.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
