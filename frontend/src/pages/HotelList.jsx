@@ -12,7 +12,7 @@ function HotelList(){
     const[minPrice,setMinPrice]=useState("");
     const[maxPrice,setMaxPrice]=useState("");
     const[page,setPage]=useState(1);
-    const limit=10;
+    const limit=9;
     
     useEffect(()=>{
         dispatch(fetchHotelsList({search,minPrice,maxPrice,limit,offset: (page-1)*limit,}));
@@ -29,10 +29,10 @@ const handleDelete = async (id) => {
     return (
         <div className="page">
             <Helmet>
-                <title>Hotel List</title>
+                <title >Hotel List</title>
                 
             </Helmet>
-            <h1>Hotel List</h1>
+            <h1 className="page-title">Hotel List</h1>
             <input type="text" value={search}  placeholder="Search..." onChange={(e)=>{setSearch(e.target.value); setPage(1);}} className="filter-input" /> 
             <input type="number" value={minPrice} placeholder="Min Price" onChange={(e)=>{setMinPrice(e.target.value); setPage(1);}} className="filter-input" />
             <input type="number" value={maxPrice} placeholder="Max Price" onChange={(e)=>{setMaxPrice(e.target.value); setPage(1);}} className="filter-input" />

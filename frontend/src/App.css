@@ -1,5 +1,4 @@
 /* Hotel UI — presentation only, no logic here */
-
 .app-header {
   background: #0f766e;
   padding: 16px 24px;
@@ -20,6 +19,7 @@
 .page {
   padding: 24px;
   text-align: left;
+  font-family: 'Times New Roman';
   color: #111827;
   max-width: 1440px;
   margin: 0 auto;
