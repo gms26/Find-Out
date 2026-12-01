@@ -30,7 +30,7 @@ export const updateHotelById=createAsyncThunk('hotels/updateHotel', async({id,fo
 });
 
 export const deleteHotelById=createAsyncThunk('hotels/deleteHotel',async(id)=>{
-    const remove=await deleteHotel(id);
+    await deleteHotel(id);
     return id;
 });
 

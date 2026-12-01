@@ -24,6 +24,9 @@ function HotelList(){
 const handleDelete = async (id) => {
   if (window.confirm("Delete this hotel?")) {
     await dispatch(deleteHotelById(id));
+    if(items.length === 1 && page > 1) {
+      setPage(page - 1);
+    }
     alert("Hotel deleted successfully.");
   }
 };
