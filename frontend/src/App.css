@@ -27,7 +27,7 @@
   text-align: left;
   font-family: 'Times New Roman';
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
 }
 
@@ -88,6 +88,7 @@
   justify-content: flex-end;
   align-items: start;
   margin-bottom: 16px;
+  position: relative;
 }
 
 .search-box {
@@ -132,11 +133,19 @@
 }
 
 .filter-row {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
   justify-content: flex-end;
-  margin-bottom: 16px;
+  background: #fff;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
 }
 
 .filter-row .filter-input {
