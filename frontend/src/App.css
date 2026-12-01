@@ -57,6 +57,52 @@
   border-color: #6b7280;
 }
 
+.search-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.search-box {
+  position: relative;
+  display: inline-block;
+}
+
+.search-box .filter-input {
+  margin: 0;
+  padding-right: 38px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6b7280;
+  display: flex;
+  pointer-events: none;
+}
+
+.btn-filter {
+  background: #e5e7eb;
+  color: #111827;
+  margin: 0;
+  padding: 10px 18px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.filter-row .filter-input {
+  margin: 0;
+}
+
 .hotel-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
