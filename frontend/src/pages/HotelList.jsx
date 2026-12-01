@@ -41,11 +41,11 @@ const handleDelete = async (id) => {
             </Helmet>
             <div className="list-head">
             <h1 className="page-title">Hotel List</h1>
+            <button className="btn btn-filter" onClick={()=>setShowFilters(!showFilters)}>Filter</button>
+            </div>
             <div className="filter-row" style={{visibility: showFilters ? 'visible' : 'hidden'}}>
             <input type="number" value={minPrice} placeholder="Min Price" onChange={(e)=>{setMinPrice(e.target.value); setPage(1);}} className="filter-input" />
             <input type="number" value={maxPrice} placeholder="Max Price" onChange={(e)=>{setMaxPrice(e.target.value); setPage(1);}} className="filter-input" />
-            </div>
-            <button className="btn btn-filter" onClick={()=>setShowFilters(!showFilters)}>Filter</button>
             </div>
            {status==="loading"? (<p>Loading...</p>):status==="failed"?(<p>Error : {error}</p>):(null)}
             <div className="hotel-grid">
