@@ -1,6 +1,6 @@
 /* Hotel UI — presentation only, no logic here */
 .app-header {
-  background: #0f766e;
+  background: #6b7280;
   padding: 16px 24px;
   text-align: left;
 }
@@ -42,8 +42,8 @@
 }
 
 .filter-input:focus {
-  outline: 2px solid #0f766e;
-  border-color: #0f766e;
+  outline: 2px solid #6b7280;
+  border-color: #6b7280;
 }
 
 .hotel-grid {
@@ -101,7 +101,7 @@
 .hotel-card-price {
   font-size: 18px;
   font-weight: 700;
-  color: #0f766e;
+  color: #6b7280;
   margin: 0 16px 8px;
 }
 
@@ -154,12 +154,13 @@
   border-radius: 8px;
   background: #fff;
   cursor: pointer;
+  color: black;
 }
 
 .pagination button:disabled {
-  background: #0f766e;
+  background: #6b7280;
   color: #fff;
-  border-color: #0f766e;
+  border-color: #6b7280;
 }
 
 .hotel-detail {

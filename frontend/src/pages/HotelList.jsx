@@ -12,7 +12,7 @@ function HotelList(){
     const[minPrice,setMinPrice]=useState("");
     const[maxPrice,setMaxPrice]=useState("");
     const[page,setPage]=useState(1);
-    const limit=9;
+    const limit=8;
     
     useEffect(()=>{
         dispatch(fetchHotelsList({search,minPrice,maxPrice,limit,offset: (page-1)*limit,}));
