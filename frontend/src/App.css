@@ -3,6 +3,7 @@
   background: #6b7280;
   padding: 16px 24px;
   text-align: left;
+  font-family: 'Times New Roman';
 }
 
 .app-header a {
@@ -27,6 +28,8 @@
 }
 
 .page h1 {
+  font-family: 'Times New Roman';
+  font-weight: bold;
   font-size: 32px;
   margin: 8px 0 20px;
   color: #111827;
@@ -224,7 +227,7 @@
   font-size: 15px;
   width: 100%;
   box-sizing: border-box;
-  background: #fff;
+  background: #e5e7eb;
   color: #111827;
 }
 
