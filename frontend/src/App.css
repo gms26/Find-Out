@@ -20,11 +20,13 @@
 .page {
   padding: 24px;
   text-align: left;
+  color: #111827;
 }
 
 .page h1 {
   font-size: 32px;
   margin: 8px 0 20px;
+  color: #111827;
 }
 
 .filter-input {
@@ -90,6 +92,7 @@
 .hotel-card h3 {
   font-size: 19px;
   margin: 14px 16px 6px;
+  color: #111827;
 }
 
 .hotel-card-price {
@@ -158,6 +161,11 @@
 
 .hotel-detail {
   max-width: 800px;
+  color: #111827;
+}
+
+.hotel-detail h2 {
+  color: #111827;
 }
 
 .hotel-detail-img {
