@@ -27,11 +27,7 @@ const handleDelete = async (id) => {
   }
 };
     return (
-<<<<<<< HEAD
-        <div className="hotel-list">
-=======
         <div className="page">
->>>>>>> 6ca153812cd18d87f7ecde13d8f92ae3f3dbaf54
             <Helmet>
                 <title>Hotel List</title>
                 
