@@ -10,7 +10,7 @@ function App() {
 
   return (
     <>
-      <header className="app-header"><Link to="/add">Add Hotel</Link></header>
+      <header className="app-header"><Link to="/" className="brand">Find-Out</Link><Link to="/add">Add Hotel</Link></header>
       <Routes>
         <Route path="/" element={<HotelList />} />
         <Route path="/hotels/:id" element={<HotelDetails />}/>

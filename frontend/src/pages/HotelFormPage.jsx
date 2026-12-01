@@ -93,7 +93,8 @@ const HotelFormPage = ()=>{
   return (
     <div className="page form-page">
       <Helmet>
-        <title>{id ? 'Edit Hotel' : 'Add Hotel'}</title>
+        <title>{id ? 'Edit Hotel | Find-Out' : 'Add Hotel | Find-Out'}</title>
+        <meta name="description" content="Find-Out — add or edit a hotel with image, title, description, location and price." />
       </Helmet>
       {id ? <h1>Edit Hotel</h1> : <h1>Add Hotel</h1>}
         
@@ -109,7 +110,7 @@ const HotelFormPage = ()=>{
 <p>Title</p>
 <input type="text" placeholder='Title' value={formData.title} onChange={(e)=>setFormData({...formData,title:e.target.value})} />
            <p>Description</p>
-            <input type="text" placeholder='Description' value={formData.description} onChange={(e)=>setFormData({...formData,description:e.target.value})} />
+            <textarea rows="4" placeholder='Description' value={formData.description} onChange={(e)=>setFormData({...formData,description:e.target.value})} />
             <p>Latitude</p>
             <input type="number" placeholder='Latitude' value={formData.latitude} onChange={(e)=>setFormData({...formData,latitude:e.target.value})} />
             <p>Longitude</p>
