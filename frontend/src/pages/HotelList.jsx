@@ -4,16 +4,19 @@ import {fetchHotelsList,deleteHotelById} from '../features/hotels/hotelsSlice'
 import HotelCard from '../components/HotelCard'
 import { Helmet } from "react-helmet-async";
 import Pagination from '../components/Pagination'
-function HotelList(){
+function HotelList({search, setSearch}){
     const dispatch =useDispatch();
     const {items,total,status,error}=useSelector((state)=>state.hotels);
 
-    const [search,setSearch]=useState("");
     const[minPrice,setMinPrice]=useState("");
     const[maxPrice,setMaxPrice]=useState("");
     const[showFilters,setShowFilters]=useState(false);
     const[page,setPage]=useState(1);
     const limit=8;
+
+    useEffect(()=>{
+        setPage(1);
+    },[search]);
     
     useEffect(()=>{
         dispatch(fetchHotelsList({search,minPrice,maxPrice,limit,offset: (page-1)*limit,}));
@@ -35,10 +38,6 @@ const handleDelete = async (id) => {
             </Helmet>
             <h1 className="page-title">Hotel List</h1>
             <div className="search-row">
-            <div className="search-box">
-            <input type="text" value={search}  placeholder="Search..." onChange={(e)=>{setSearch(e.target.value); setPage(1);}} className="filter-input" />
-            <span className="search-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg></span>
-            </div>
             <button className="btn btn-filter" onClick={()=>setShowFilters(!showFilters)}>Filter</button>
             </div>
             {showFilters && (

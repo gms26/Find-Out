@@ -1,12 +1,24 @@
 /* Hotel UI — presentation only, no logic here */
 .brand-bar {
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   font-size: 28px;
   font-weight: 700;
   font-family: 'Times New Roman';
   color: #111827;
   background: #fff;
   padding: 16px 24px;
+}
+
+.brand-bar .brand-name {
+  justify-self: start;
+  color: #111827;
+  text-decoration: none;
+}
+
+.brand-bar .search-box {
+  grid-column: 2;
 }
 
 .app-header {
@@ -72,8 +84,8 @@
 }
 
 .search-row {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
+  justify-content: flex-end;
   align-items: start;
   margin-bottom: 16px;
 }
