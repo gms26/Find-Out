@@ -4,7 +4,7 @@ import {fetchHotelsList,deleteHotelById} from '../features/hotels/hotelsSlice'
 import HotelCard from '../components/HotelCard'
 import { Helmet } from "react-helmet-async";
 import Pagination from '../components/Pagination'
-function HotelList({search, setSearch}){
+function HotelList({search}){
     const dispatch =useDispatch();
     const {items,total,status,error}=useSelector((state)=>state.hotels);
 
