@@ -4,6 +4,13 @@
   padding: 16px 24px;
   text-align: left;
   font-family: 'Times New Roman';
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-header .brand {
+  font-size: 24px;
 }
 
 .app-header a {
@@ -225,7 +232,8 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-.hotel-form input {
+.hotel-form input,
+.hotel-form textarea {
   padding: 11px 12px;
   border: 1px solid #d1d5db;
   border-radius: 8px;
@@ -234,6 +242,11 @@
   box-sizing: border-box;
   background: #e5e7eb;
   color: #111827;
+  font-family: inherit;
+}
+
+.hotel-form textarea {
+  resize: vertical;
 }
 
 .hotel-form input:focus {

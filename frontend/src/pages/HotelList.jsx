@@ -29,8 +29,8 @@ const handleDelete = async (id) => {
     return (
         <div className="page">
             <Helmet>
-                <title >Hotel List</title>
-                
+                <title >Hotel List | Find-Out</title>
+                <meta name="description" content="Find-Out — search hotels by title and price, view details and location on a map." />
             </Helmet>
             <h1 className="page-title">Hotel List</h1>
             <input type="text" value={search}  placeholder="Search..." onChange={(e)=>{setSearch(e.target.value); setPage(1);}} className="filter-input" /> 
