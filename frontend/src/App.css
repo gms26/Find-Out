@@ -217,6 +217,12 @@
   border-color: #0f766e;
 }
 
+.hotel-form p {
+  margin: 0;
+  font-weight: 600;
+  color: #111827;
+}
+
 .hotel-form-preview {
   width: 100%;
   max-height: 280px;

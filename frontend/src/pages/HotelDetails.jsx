@@ -1,6 +1,7 @@
 import {useEffect} from "react";
 import {useDispatch,useSelector} from "react-redux";
 import {useParams} from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import {fetchHotelById} from "../features/hotels/hotelsSlice";
 
 function HotelDetails(){
@@ -17,7 +18,7 @@ function HotelDetails(){
     
         status==="loading" ? <p>Loading...</p> :
         status==="failed" ? <p>Error: {error}</p> :
-        currentHotel ? <div className="hotel-detail"> <img className="hotel-detail-img" src={currentHotel.image_url} alt={currentHotel.title}/> <h2>{currentHotel.title}</h2> <p className="hotel-detail-price">₹{currentHotel.price}</p> <p>{currentHotel.description}</p> <p>{currentHotel.latitude} and {currentHotel.longitude}</p> <iframe className="hotel-map"
+        currentHotel ? <div className="hotel-detail"> <Helmet><title>{currentHotel.title}</title></Helmet> <img className="hotel-detail-img" src={currentHotel.image_url} alt={currentHotel.title}/> <h2>{currentHotel.title}</h2> <p className="hotel-detail-price">₹{currentHotel.price}</p> <p>{currentHotel.description}</p> <p>{currentHotel.latitude} and {currentHotel.longitude}</p> <iframe className="hotel-map"
     src={`https://www.google.com/maps?q=${currentHotel.latitude},${currentHotel.longitude}&output=embed`}
     width="600"
     height="450"
