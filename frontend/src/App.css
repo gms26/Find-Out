@@ -1,5 +1,7 @@
 /* Hotel UI — presentation only, no logic here */
-
+*{
+  background-color: lightgray;
+}
 .app-header {
   background: #0f766e;
   padding: 16px 24px;
@@ -20,11 +22,13 @@
 .page {
   padding: 24px;
   text-align: left;
+  font-family: 'Times New Roman';
 }
 
 .page h1 {
   font-size: 32px;
   margin: 8px 0 20px;
+  color:black;
 }
 
 .filter-input {
@@ -71,10 +75,7 @@
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.hotel-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-}
+
 
 .hotel-card-body {
   cursor: pointer;
