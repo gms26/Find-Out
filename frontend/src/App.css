@@ -163,6 +163,11 @@
   margin: 0;
 }
 
+.status-line {
+  min-height: 24px;
+  margin: 0 0 8px;
+}
+
 .hotel-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
