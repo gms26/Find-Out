@@ -36,7 +36,7 @@ const HotelFormPage = ()=>{
         setPreview(hotel.image_url)
     }
   },[hotel])
-  function handleSubmit(e){
+  async function handleSubmit(e){
     e.preventDefault()
     if(formData.title==="" || formData.description==="" || formData.latitude==="" || formData.longitude==="" || formData.price===""){
      alert("Please fill in all fields");
@@ -54,13 +54,21 @@ const HotelFormPage = ()=>{
     }
 
       if (id) {
-        dispatch(updateHotelById({ id, formData: data })).then(() => {
+        try {
+          await dispatch(updateHotelById({ id, formData: data })).unwrap().then(() => {
+            navigate("/");
+          });
+        } catch (error) {
+          alert("Error updating hotel:", error);
+        }
+      } else {
+       try {
+          await dispatch(createNewHotel(data)).unwrap().then(() => {
             navigate("/");
         });
-    } else {
-        dispatch(createNewHotel(data)).then(() => {
-            navigate("/");
-        });
+      } catch (error) {
+        alert("Error creating new hotel:", error);
+      }
     }
 }
   return (
