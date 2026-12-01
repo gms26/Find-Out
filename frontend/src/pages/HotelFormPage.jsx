@@ -63,13 +63,13 @@ const HotelFormPage = ()=>{
     }
 }
   return (
-    <div>
+    <div className="page form-page">
       <Helmet>
         <title>{id ? 'Edit Hotel' : 'Add Hotel'}</title>
       </Helmet>
       {id ? <h1>Edit Hotel</h1> : <h1>Add Hotel</h1>}
         
-        <form onSubmit={handleSubmit}>
+        <form className="hotel-form" onSubmit={handleSubmit}>
 <input
   type="file"
   onChange={(e) => {
@@ -83,9 +83,9 @@ const HotelFormPage = ()=>{
             <input type="number" placeholder='Longitude' value={formData.longitude} onChange={(e)=>setFormData({...formData,longitude:e.target.value})} />
             <input type="number" placeholder='Price' value={formData.price} onChange={(e)=>setFormData({...formData,price:e.target.value})} />
             {(preview || hotel?.image_url) && (
-  <img src={preview || hotel?.image_url} alt={hotel?.title || 'Hotel'} />
+  <img className="hotel-form-preview" src={preview || hotel?.image_url} alt={hotel?.title || 'Hotel'} />
 )}
-            <button type='submit'>Submit</button>
+            <button className="btn btn-primary" type='submit'>Submit</button>
         </form>
     </div>
   )

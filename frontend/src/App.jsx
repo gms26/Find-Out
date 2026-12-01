@@ -1,5 +1,5 @@
 
-import {Routes,Route}from 'react-router-dom'
+import {Routes,Route,Link}from 'react-router-dom'
 import HotelList from './pages/HotelList.jsx'
 import HotelDetails from './pages/HotelDetails.jsx'
 import HotelFormPage from './pages/HotelFormPage.jsx'
@@ -10,7 +10,7 @@ function App() {
 
   return (
     <>
-      <header>Add Hotel</header>
+      <header className="app-header"><Link to="/add">Add Hotel</Link></header>
       <Routes>
         <Route path="/" element={<HotelList />} />
         <Route path="/hotels/:id" element={<HotelDetails />}/>
