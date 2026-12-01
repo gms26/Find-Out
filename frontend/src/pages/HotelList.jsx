@@ -27,26 +27,22 @@ const handleDelete = async (id) => {
   }
 };
     return (
-<<<<<<< HEAD
         <div className="hotel-list">
-=======
-        <div className="page">
->>>>>>> 6ca153812cd18d87f7ecde13d8f92ae3f3dbaf54
             <Helmet>
                 <title>Hotel List</title>
                 
             </Helmet>
             <h1>Hotel List</h1>
-            <input type="text" value={search}  placeholder="Search..." onChange={(e)=>{setSearch(e.target.value); setPage(1);}} className="filter-input" /> 
-            <input type="number" value={minPrice} placeholder="Min Price" onChange={(e)=>{setMinPrice(e.target.value); setPage(1);}} className="filter-input" />
-            <input type="number" value={maxPrice} placeholder="Max Price" onChange={(e)=>{setMaxPrice(e.target.value); setPage(1);}} className="filter-input" />
+            <input type="text" value={search}  placeholder="Search..." onChange={(e)=>{setSearch(e.target.value); setPage(1);}}  /> 
+            <input type="number" value={minPrice} placeholder="Min Price" onChange={(e)=>{setMinPrice(e.target.value); setPage(1);}} />
+            <input type="number" value={maxPrice} placeholder="Max Price" onChange={(e)=>{setMaxPrice(e.target.value); setPage(1);}} />
            {status==="loading"? (<p>Loading...</p>):status==="failed"?(<p>Error : {error}</p>):(null)}
-            <div className="hotel-grid">
+            <div>
                 {items.map((hotel)=>(
                     <HotelCard key={hotel.id} hotel={hotel} onDelete={handleDelete}/>
                 ))}
             </div>
-            <div className="pagination">
+            <div>
                 {Array.from({ length: totalPages }, (_, i) => (
                     <button key={i + 1} onClick={() => setPage(i + 1)} disabled={page === i + 1}>
                         {i + 1}
