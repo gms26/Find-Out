@@ -39,8 +39,8 @@ const handleDelete = async (id) => {
                 <title >Hotel List | Find-Out</title>
                 <meta name="description" content="Find-Out — search hotels by title and price, view details and location on a map." />
             </Helmet>
+            <div className="list-head">
             <h1 className="page-title">Hotel List</h1>
-            <div className="search-row">
             <button className="btn btn-filter" onClick={()=>setShowFilters(!showFilters)}>Filter</button>
             </div>
             {showFilters && (

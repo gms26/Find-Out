@@ -83,6 +83,23 @@
   text-align: center;
 }
 
+.list-head {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 0;
+}
+
+.list-head .page-title {
+  grid-column: 2;
+  margin: 0;
+}
+
+.list-head .btn-filter {
+  grid-column: 3;
+  justify-self: end;
+}
+
 .search-row {
   display: flex;
   justify-content: flex-end;
@@ -137,11 +154,6 @@
   gap: 10px;
   flex-wrap: wrap;
   justify-content: flex-end;
-  background: #fff;
-  padding: 12px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   margin-top: 12px;
   margin-bottom: 16px;
 }
