@@ -1,11 +1,21 @@
 /* Hotel UI — presentation only, no logic here */
+.brand-bar {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  font-family: 'Times New Roman';
+  color: #111827;
+  background: #fff;
+  padding: 16px 24px;
+}
+
 .app-header {
   background: #6b7280;
   padding: 16px 24px;
   text-align: left;
   font-family: 'Times New Roman';
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
 }
 
