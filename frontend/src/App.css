@@ -39,6 +39,7 @@
   border-radius: 8px;
   font-size: 15px;
   background: #fff;
+  color: #111827;
 }
 
 .filter-input:focus {
@@ -153,6 +154,7 @@
   border: 1px solid #d1d5db;
   border-radius: 8px;
   background: #fff;
+  color: #6b7280;
   cursor: pointer;
   color: black;
 }
@@ -222,6 +224,8 @@
   font-size: 15px;
   width: 100%;
   box-sizing: border-box;
+  background: #fff;
+  color: #111827;
 }
 
 .hotel-form input:focus {
