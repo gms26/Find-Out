@@ -3,7 +3,7 @@ import {useDispatch,useSelector} from 'react-redux'
 import {fetchHotelsList,deleteHotelById} from '../features/hotels/hotelsSlice'
 import HotelCard from '../components/HotelCard'
 import { Helmet } from "react-helmet-async";
-
+import Pagination from '../components/Pagination'
 function HotelList(){
     const dispatch =useDispatch();
     const {items,total,status,error}=useSelector((state)=>state.hotels);
@@ -42,13 +42,7 @@ const handleDelete = async (id) => {
                     <HotelCard key={hotel.id} hotel={hotel} onDelete={handleDelete}/>
                 ))}
             </div>
-            <div className="pagination">
-                {Array.from({ length: totalPages }, (_, i) => (
-                    <button key={i + 1} onClick={() => setPage(i + 1)} disabled={page === i + 1}>
-                        {i + 1}
-                    </button>
-                ))}
-            </div>
+            <Pagination page={page} totalPages={totalPages} onPageChange={(newPage) => setPage(newPage)} />
         
         </div>
     );

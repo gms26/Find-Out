@@ -142,7 +142,7 @@
 }
 
 .btn-primary {
-  background: #0f766e;
+  background: #6b7280;
   color: #fff;
   margin: 12px 0 0;
   padding: 12px 24px;
@@ -250,8 +250,8 @@
 }
 
 .hotel-form input:focus {
-  outline: 2px solid #0f766e;
-  border-color: #0f766e;
+  outline: 2px solid #6b7280;
+  border-color: #6b7280;
 }
 
 .hotel-form p {
