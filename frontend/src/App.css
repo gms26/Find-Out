@@ -22,13 +22,21 @@
 .page {
   padding: 24px;
   text-align: left;
+<<<<<<< HEAD
   font-family: 'Times New Roman';
+=======
+  color: #111827;
+>>>>>>> 84373b64c86ea1244e5d1bc8972adcfc2c8492e5
 }
 
 .page h1 {
   font-size: 32px;
   margin: 8px 0 20px;
+<<<<<<< HEAD
   color:black;
+=======
+  color: #111827;
+>>>>>>> 84373b64c86ea1244e5d1bc8972adcfc2c8492e5
 }
 
 .filter-input {
@@ -72,10 +80,14 @@
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+<<<<<<< HEAD
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 
+=======
+}
+>>>>>>> 84373b64c86ea1244e5d1bc8972adcfc2c8492e5
 
 .hotel-card-body {
   cursor: pointer;
@@ -91,6 +103,7 @@
 .hotel-card h3 {
   font-size: 19px;
   margin: 14px 16px 6px;
+  color: #111827;
 }
 
 .hotel-card-price {
@@ -159,6 +172,11 @@
 
 .hotel-detail {
   max-width: 800px;
+  color: #111827;
+}
+
+.hotel-detail h2 {
+  color: #111827;
 }
 
 .hotel-detail-img {
