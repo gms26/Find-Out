@@ -47,11 +47,13 @@ const handleDelete = async (id) => {
             <input type="number" value={minPrice} placeholder="Min Price" onChange={(e)=>{setMinPrice(e.target.value); setPage(1);}} className="filter-input" />
             <input type="number" value={maxPrice} placeholder="Max Price" onChange={(e)=>{setMaxPrice(e.target.value); setPage(1);}} className="filter-input" />
             </div>
+           <div className="grid-wrap">
            <p className="status-line">{status==="loading" ? "Loading..." : status==="failed" ? `Error : ${error}` : ""}</p>
             <div className="hotel-grid">
                 {items.map((hotel)=>(
                     <HotelCard key={hotel.id} hotel={hotel} onDelete={handleDelete}/>
                 ))}
+            </div>
             </div>
             <Pagination page={page} totalPages={totalPages} onPageChange={(newPage) => setPage(newPage)} />
         
