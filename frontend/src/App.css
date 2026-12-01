@@ -87,7 +87,7 @@
   display: flex;
   justify-content: flex-end;
   align-items: start;
-  margin-bottom: 16px;
+  margin-bottom: 0;
   position: relative;
 }
 
@@ -133,9 +133,6 @@
 }
 
 .filter-row {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
@@ -145,7 +142,8 @@
   border: 1px solid #e5e7eb;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  z-index: 10;
+  margin-top: 12px;
+  margin-bottom: 16px;
 }
 
 .filter-row .filter-input {
