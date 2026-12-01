@@ -170,11 +170,16 @@
 
 .hotel-detail {
   max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+  box-sizing: border-box;
   color: #111827;
 }
 
 .hotel-detail h2 {
   color: #111827;
+  font-size: 32px;
+  margin: 0 0 12px;
 }
 
 .hotel-detail-img {
@@ -189,7 +194,7 @@
 .hotel-detail-price {
   font-size: 22px;
   font-weight: 700;
-  color: #0f766e;
+  color: #6b7280;
 }
 
 .hotel-detail p {
