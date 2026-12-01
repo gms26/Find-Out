@@ -4,6 +4,7 @@ import {useNavigate,useParams} from 'react-router-dom'
 import {createNewHotel,updateHotelById,fetchHotelById} from '../features/hotels/hotelsSlice'
 import {Helmet} from 'react-helmet-async'
 
+
 const HotelFormPage = ()=>{
  const [preview,setPreview]= useState('')
   const dispatch = useDispatch()
@@ -63,7 +64,7 @@ const HotelFormPage = ()=>{
     }
 }
   return (
-    <div>
+    <div className="hotel-form">
       <Helmet>
         <title>{id ? 'Edit Hotel' : 'Add Hotel'}</title>
       </Helmet>
@@ -76,11 +77,17 @@ const HotelFormPage = ()=>{
     const file = e.target.files[0];
     setFormData({ ...formData, image: file });
     setPreview(URL.createObjectURL(file));
-  }}
-/>            <input type="text" placeholder='Title' value={formData.title} onChange={(e)=>setFormData({...formData,title:e.target.value})} />
+  }}           
+/>            
+<p>Title</p>
+<input type="text" placeholder='Title' value={formData.title} onChange={(e)=>setFormData({...formData,title:e.target.value})} />
+           <p>Description</p>
             <input type="text" placeholder='Description' value={formData.description} onChange={(e)=>setFormData({...formData,description:e.target.value})} />
+            <p>Latitude</p>
             <input type="number" placeholder='Latitude' value={formData.latitude} onChange={(e)=>setFormData({...formData,latitude:e.target.value})} />
+            <p>Longitude</p>
             <input type="number" placeholder='Longitude' value={formData.longitude} onChange={(e)=>setFormData({...formData,longitude:e.target.value})} />
+            <p>Price</p>
             <input type="number" placeholder='Price' value={formData.price} onChange={(e)=>setFormData({...formData,price:e.target.value})} />
             {(preview || hotel?.image_url) && (
   <img src={preview || hotel?.image_url} alt={hotel?.title || 'Hotel'} />

@@ -27,7 +27,7 @@ const handleDelete = async (id) => {
   }
 };
     return (
-        <div>
+        <div className="hotel-list">
             <Helmet>
                 <title>Hotel List</title>
                 
