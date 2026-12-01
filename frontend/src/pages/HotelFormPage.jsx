@@ -43,15 +43,34 @@ const HotelFormPage = ()=>{
      return;
     }
      const data = new FormData();
-
+     if(formData.latitude < -90 || formData.latitude > 90) {
+      alert("Latitude must be between -90 and 90");
+      return;
+    }
+    if(formData.longitude < -180 || formData.longitude > 180) {
+      alert("Longitude must be between -180 and 180");
+      return;
+    }
+     if(formData.price<=0){
+      alert("Price must be greater than 0");
+      return;
+    }
+    if(!formData.image && !id){
+      alert("Please choose an image");
+      return;
+    }
     data.append("title", formData.title);
     data.append("description", formData.description);
     data.append("latitude", formData.latitude);
+    
     data.append("longitude", formData.longitude);
+    
     data.append("price", formData.price);
+   
       if (formData.image) {
         data.append("image", formData.image);
     }
+    
 
       if (id) {
         try {
