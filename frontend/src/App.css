@@ -185,7 +185,7 @@
 
 .hotel-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, 320px);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
   align-items: start;
   justify-content: start;
@@ -197,7 +197,7 @@
   margin: 32px 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 480px) {
   .hotel-grid {
     grid-template-columns: 1fr;
   }
