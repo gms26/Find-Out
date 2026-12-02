@@ -1,4 +1,4 @@
-import {useEffect} from "react";
+import {useState,useEffect} from "react";
 import {useDispatch,useSelector} from "react-redux";
 import {useParams} from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -8,9 +8,16 @@ function HotelDetails(){
     const dispatch=useDispatch();
     const {id}=useParams();
     const{currentHotel,status,error}=useSelector((state)=>state.hotels);
+    const [userLocation,setUserLocation]=useState(null);
 
     useEffect(()=>{
         dispatch(fetchHotelById(id));
+        navigator.geolocation.getCurrentPosition((position) => {
+            const { latitude, longitude } = position.coords;
+           setUserLocation({ latitude, longitude });
+        }, (error) => {
+            console.error("Error getting user's location:", error);
+        });
     },[dispatch,id]);
 
     return(
@@ -25,7 +32,7 @@ function HotelDetails(){
     frameBorder="0"
     style={{ border: 0 }}
     allowFullScreen
-></iframe> </div> </div> : <p>Hotel not found</p>
+></iframe>{userLocation && <p>User's Location: {userLocation.latitude}, {userLocation.longitude}</p>} </div> </div> : <p>Hotel not found</p>
     )
 }
 
