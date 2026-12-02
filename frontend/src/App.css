@@ -212,10 +212,16 @@
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .hotel-card-body {
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .hotel-card-img {
@@ -229,6 +235,7 @@
   font-size: 19px;
   margin: 14px 16px 6px;
   color: #111827;
+  min-height: 48px;
 }
 
 .hotel-card-price {
@@ -242,6 +249,13 @@
   color: #6b7280;
   font-size: 15px;
   margin: 0 16px 14px;
+  min-height: 66px;
+  flex: 1;
+}
+
+.hotel-card-actions {
+  margin-top: auto;
+  display: flex;
 }
 
 .btn {
