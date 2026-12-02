@@ -54,6 +54,9 @@ const handleDelete = async (id) => {
                     <HotelCard key={hotel.id} hotel={hotel} onDelete={handleDelete}/>
                 ))}
             </div>
+            {status!=="loading" && status!=="failed" && items.length===0 && (
+                <p className="no-results">No hotels found for the given values.</p>
+            )}
             </div>
             <Pagination page={page} totalPages={totalPages} onPageChange={(newPage) => setPage(newPage)} />
         

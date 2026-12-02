@@ -185,13 +185,21 @@
 
 .hotel-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  align-items: start;
+  justify-content: start;
+}
+
+.no-results {
+  text-align: center;
+  color: #6b7280;
+  margin: 32px 0;
 }
 
 @media (min-width: 1280px) {
   .hotel-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
