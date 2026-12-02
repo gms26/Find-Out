@@ -54,15 +54,17 @@ router.get('/', async (req, res, next) => {
     }
     if (minPrice !== undefined && minPrice !== '') {
       const min = Number(minPrice);
-      if (Number.isNaN(min)) return res.status(400).json({ error: 'minPrice must be a number.' });
-      params.push(min);
-      conditions.push(`price >= $${params.length}`);
+      if (!Number.isNaN(min)) {
+        params.push(min);
+        conditions.push(`price >= $${params.length}`);
+      }
     }
     if (maxPrice !== undefined && maxPrice !== '') {
       const max = Number(maxPrice);
-      if (Number.isNaN(max)) return res.status(400).json({ error: 'maxPrice must be a number.' });
-      params.push(max);
-      conditions.push(`price <= $${params.length}`);
+      if (!Number.isNaN(max)) {
+        params.push(max);
+        conditions.push(`price <= $${params.length}`);
+      }
     }
 
     const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
